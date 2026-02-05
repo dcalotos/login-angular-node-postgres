@@ -26,9 +26,11 @@ Flujo:
 - Node.js 18+
 - npm
 - Angular CLI (instalado globalmente):  
+
   ```bash
   npm install -g @angular/cli
   ```
+
 - PostgreSQL 13+
 
 ## 3. Base de datos
@@ -190,6 +192,7 @@ git push -u origin main
 ### 6.2 Verificar código base
 
 En este punto, tu repositorio debe contener:
+
 - ✅ Backend con endpoint de login
 - ✅ Frontend con formulario de login
 - ✅ Base de datos con tabla users
@@ -234,12 +237,14 @@ En este punto, tu repositorio debe contener:
 ### 10.1 Registro de usuarios
 
 **Backend:**
+
 - Endpoint: `POST /api/auth/register`
 - Validación de email y username únicos
 - Hash de contraseñas con bcrypt
 - Validaciones de formato y longitud
 
 **Frontend:**
+
 - Componente `RegisterComponent` en `/register`
 - Formulario reactivo con validaciones
 - Confirmación de contraseña
@@ -248,6 +253,7 @@ En este punto, tu repositorio debe contener:
 ### 10.2 Recuperación de contraseña
 
 **Backend:**
+
 - Nueva tabla `password_reset_tokens`
 - Endpoint: `POST /api/auth/password-reset/request` - Solicitar recuperación
 - Endpoint: `POST /api/auth/password-reset/reset` - Restablecer contraseña
@@ -255,6 +261,7 @@ En este punto, tu repositorio debe contener:
 - Tokens únicos con expiración de 24 horas
 
 **Frontend:**
+
 - Componente `ForgotPasswordComponent` en `/forgot-password`
 - Componente `ResetPasswordComponent` en `/reset-password`
 - Validación de token en tiempo real
@@ -265,9 +272,11 @@ En este punto, tu repositorio debe contener:
 ### 11.1 Confluence
 
 Documentación técnica completa disponible en:
+
 - [Aplicación de Login - Documentación Técnica](https://danielcaloto202602.atlassian.net/wiki/spaces/LO/pages/3440642)
 
 Incluye:
+
 - Arquitectura detallada
 - Todos los endpoints API con ejemplos
 - Estructura de base de datos
@@ -283,7 +292,7 @@ Issues de mejoras futuras en el proyecto LOGIN (LOG):
 - **[LOG-21](https://danielcaloto202602.atlassian.net/browse/LOG-21)**: Añadir roles y permisos de usuario
 - **[LOG-20](https://danielcaloto202602.atlassian.net/browse/LOG-20)**: Mejorar seguridad: rate limiting y protección contra ataques
 
-Ver todos los issues en: https://danielcaloto202602.atlassian.net/browse/LOG
+Ver todos los issues en: <https://danielcaloto202602.atlassian.net/browse/LOG>
 
 ### 11.3 Archivos adicionales de documentación
 
@@ -311,12 +320,14 @@ git branch
 Las siguientes funcionalidades han sido implementadas en esta rama:
 
 **Backend:**
+
 - ✅ Controlador de registro (`registerController.js`)
 - ✅ Controlador de recuperación de contraseña (`passwordResetController.js`)
 - ✅ Nuevos endpoints en `authRoutes.js`
 - ✅ Tabla `password_reset_tokens` en la base de datos
 
 **Frontend:**
+
 - ✅ Componente `RegisterComponent`
 - ✅ Componente `ForgotPasswordComponent`
 - ✅ Componente `ResetPasswordComponent`
@@ -324,6 +335,7 @@ Las siguientes funcionalidades han sido implementadas en esta rama:
 - ✅ Enlaces en `LoginComponent`
 
 **Documentación:**
+
 - ✅ Issues creados en Jira
 - ✅ Documentación en Confluence
 - ✅ README actualizado
@@ -359,11 +371,11 @@ git push -u origin feature/registro-y-recuperacion-password
 4. Completa la información del PR:
 
 **Título:**
-```
+
 feat: Registro de usuarios y recuperación de contraseña
-```
 
 **Descripción:**
+
 ```markdown
 ## 📋 Descripción
 
@@ -420,10 +432,10 @@ _Agregar capturas de pantalla de las nuevas interfaces si lo deseas_
 - [x] Commits descriptivos
 ```
 
-5. Asigna **reviewers** si es necesario
-6. Añade **labels**: `enhancement`, `feature`
-7. Vincula los issues de Jira si tu repositorio tiene integración
-8. Click en **"Create pull request"**
+1. Asigna **reviewers** si es necesario
+2. Añade **labels**: `enhancement`, `feature`
+3. Vincula los issues de Jira si tu repositorio tiene integración
+4. Click en **"Create pull request"**
 
 ### 12.5 Después del merge
 
