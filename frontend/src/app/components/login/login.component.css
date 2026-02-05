@@ -1,0 +1,23 @@
+/* Estilos específicos del componente de login */
+/* Los estilos globales están en styles.css */
+
+h1 {
+  color: #333;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.card {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

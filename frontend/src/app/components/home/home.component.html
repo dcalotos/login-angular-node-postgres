@@ -1,0 +1,28 @@
+<div class="container">
+  <div class="card">
+    <h1>¡Bienvenido!</h1>
+    
+    <div class="user-info" *ngIf="user">
+      <div class="info-row">
+        <strong>Usuario:</strong>
+        <span>{{ user.username }}</span>
+      </div>
+      <div class="info-row">
+        <strong>Email:</strong>
+        <span>{{ user.email }}</span>
+      </div>
+      <div class="info-row">
+        <strong>ID:</strong>
+        <span>{{ user.id }}</span>
+      </div>
+    </div>
+
+    <div class="alert alert-success mt-3">
+      Has iniciado sesión correctamente.
+    </div>
+
+    <button (click)="logout()" class="mt-3">
+      Cerrar Sesión
+    </button>
+  </div>
+</div>

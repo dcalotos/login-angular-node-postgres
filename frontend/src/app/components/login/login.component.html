@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="card">
+    <h1>Iniciar Sesión</h1>
+
+    <div class="alert alert-error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="usernameOrEmail">Usuario o Email</label>
+        <input
+          type="text"
+          id="usernameOrEmail"
+          formControlName="usernameOrEmail"
+          placeholder="Ingresa tu usuario o email"
+          [class.ng-invalid]="usernameOrEmail?.invalid && usernameOrEmail?.touched"
+        />
+        <div class="error-message" *ngIf="usernameOrEmail?.invalid && usernameOrEmail?.touched">
+          <span *ngIf="usernameOrEmail?.errors?.['required']">
+            El usuario o email es obligatorio
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Ingresa tu contraseña"
+          [class.ng-invalid]="password?.invalid && password?.touched"
+        />
+        <div class="error-message" *ngIf="password?.invalid && password?.touched">
+          <span *ngIf="password?.errors?.['required']">
+            La contraseña es obligatoria
+          </span>
+          <span *ngIf="password?.errors?.['minlength']">
+            La contraseña debe tener al menos 6 caracteres
+          </span>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Iniciando sesión...' : 'Iniciar Sesión' }}
+      </button>
+    </form>
+  </div>
+</div>
