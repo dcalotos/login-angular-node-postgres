@@ -17,7 +17,7 @@ npm install
 cp .env.example .env
 ```
 
-2. Edita el archivo `.env` con tus credenciales de PostgreSQL:
+1. Edita el archivo `.env` con tus credenciales de PostgreSQL:
 
 ```env
 DB_HOST=localhost
@@ -40,13 +40,13 @@ CREATE DATABASE login_db;
 \q
 ```
 
-2. Ejecuta el script de schema:
+1. Ejecuta el script de schema:
 
 ```bash
 psql -U postgres -d login_db -f ../database/schema.sql
 ```
 
-3. (Opcional) Genera un hash para tu contraseña:
+1. (Opcional) Genera un hash para tu contraseña:
 
 ```bash
 cd ../database
@@ -54,7 +54,7 @@ npm install bcrypt
 node generate-hash.js
 ```
 
-4. Inserta usuarios de prueba (actualiza el hash en seed.sql primero):
+1. Inserta usuarios de prueba (actualiza el hash en seed.sql primero):
 
 ```bash
 psql -U postgres -d login_db -f ../database/seed.sql
@@ -62,13 +62,13 @@ psql -U postgres -d login_db -f ../database/seed.sql
 
 ## Ejecución
 
-### Modo desarrollo (con nodemon):
+### Modo desarrollo (con nodemon)
 
 ```bash
 npm run dev
 ```
 
-### Modo producción:
+### Modo producción
 
 ```bash
 npm start
@@ -83,6 +83,7 @@ El servidor se ejecutará en `http://localhost:3000`
 Autentica un usuario y devuelve un JWT.
 
 **Request:**
+
 ```json
 {
   "usernameOrEmail": "usuario1@dominio.com",
@@ -91,6 +92,7 @@ Autentica un usuario y devuelve un JWT.
 ```
 
 **Response (200 OK):**
+
 ```json
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -103,6 +105,7 @@ Autentica un usuario y devuelve un JWT.
 ```
 
 **Response (404):**
+
 ```json
 {
   "code": "USER_NOT_FOUND"
@@ -110,6 +113,7 @@ Autentica un usuario y devuelve un JWT.
 ```
 
 **Response (401):**
+
 ```json
 {
   "code": "INVALID_CREDENTIALS"
@@ -121,6 +125,7 @@ Autentica un usuario y devuelve un JWT.
 Verifica el estado del servidor.
 
 **Response:**
+
 ```json
 {
   "status": "OK",
